@@ -1,0 +1,30 @@
+networks:
+  net:
+    driver: bridge
+
+services:
+
+  nginx:
+    build: ./website
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    expose:
+      - 443
+    networks:
+      - net
+
+  cloudflared:
+    image: "cloudflare/cloudflared:latest"
+    restart: unless-stopped
+    command:
+      - tunnel
+      - run
+      - --token
+      - ${TOKEN}
+    depends_on:
+      - nginx
+    networks:
+      - net
+

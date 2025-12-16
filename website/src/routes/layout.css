@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background: black;
+	color: white;
+}
+
+@layer base {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+@font-face {
+	font-family: 'Amethyst';
+	src:
+		url('/fonts/Corinthia-Regular.woff2') format('woff2'),
+		url('/fonts/Corinthia-Regular.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'OpenSans';
+	src:
+		url('/fonts/OpenSans-VariableFont_wdth,wght.woff2') format('woff2'),
+		url('/fonts/OpenSans-VariableFont_wdth,wght.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'LamoricRowen';
+	src: url('/fonts/Lamoric Rowen.ttf') format('truetype');
+}
+
+@theme {
+	--font-amethyst: 'Amethyst', sans-serif;
+	--font-open-sans: 'OpenSans', sans-serif;
+	--font-lamoric-rowen: 'LamoricRowen', sans-serif;
+}

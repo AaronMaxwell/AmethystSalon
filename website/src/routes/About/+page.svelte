@@ -1,0 +1,1 @@
+<img class="aspect-[1920/500] object-cover w-full h-[60vh]" src="/images/shopfront.jpg">
